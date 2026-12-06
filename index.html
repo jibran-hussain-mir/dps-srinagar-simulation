@@ -1,0 +1,605 @@
+<title>Dal to Awantipora</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one long night-to-dawn scroll; each chapter = a live procedural canvas "plate" with a caption rail and its own instrument (year dial, semester chips). */
+:root{
+  --ink:#0d1824;        /* Dal Lake before dawn */
+  --ink-2:#142536;
+  --line:#26394d;
+  --snow:#edf1f2;       /* Pir Panjal snow */
+  --mist:#9db0bf;
+  --chinar:#e4602f;     /* chinar leaf in October */
+  --crocus:#9a7be0;     /* saffron flower petal, Pampore */
+  --stigma:#d9392b;
+  --gold:#eab354;
+  --f-display:"Young Serif", Georgia, "Times New Roman", serif;
+  --f-body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--ink)}
+body{background:var(--ink);color:var(--snow);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+h1,h2{font-family:var(--f-display);font-weight:400;text-wrap:balance;margin:0;letter-spacing:-.01em}
+p{margin:0}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mist)}
+canvas{display:block;width:100%;height:100%}
+
+/* HERO */
+.hero{position:relative;width:100%;aspect-ratio:16/9.6;max-height:92vh;min-height:560px;overflow:hidden;background:var(--ink-2)}
+.hero canvas{position:absolute;inset:0}
+.hero-copy{position:absolute;left:0;right:0;bottom:0;padding-block:90px 36px;background:linear-gradient(to top, rgba(13,24,36,.94) 30%, rgba(13,24,36,0))}
+.hero-copy .wrap{display:grid;gap:14px}
+.hero h1{font-size:clamp(40px,7vw,96px);line-height:.98}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .lede{max-width:60ch;color:#cfdae2;font-size:clamp(15px,1.6vw,18px)}
+.coords{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--f-mono);font-size:12px;color:var(--mist)}
+
+/* CHAPTERS */
+.chapter{padding-block:clamp(56px,9vw,112px) 0}
+.chap-head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:28px}
+.chap-head h2{font-size:clamp(32px,4.6vw,60px);line-height:1.02}
+.chap-head .years{font-family:var(--f-mono);color:var(--gold);font-size:14px;letter-spacing:.08em;margin-bottom:10px}
+.chap-head p{color:#c3d0da;max-width:60ch}
+.plate{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:16/9;background:var(--ink-2);box-shadow:0 30px 80px -40px rgba(0,0,0,.8)}
+.plate canvas{position:absolute;inset:0}
+.plate .tag{position:absolute;top:14px;left:16px;font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(237,241,242,.75);background:rgba(13,24,36,.45);padding:4px 8px;border-radius:3px;backdrop-filter:blur(4px)}
+.rail{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px 24px;align-items:center;padding-block:20px;border-bottom:1px solid var(--line)}
+.readout{display:grid;gap:2px;min-width:0}
+.readout .big{font-family:var(--f-display);font-size:clamp(34px,4vw,48px);line-height:1;color:var(--snow)}
+.readout .sub{font-family:var(--f-mono);font-size:12px;color:var(--mist);letter-spacing:.06em}
+.note{color:#c9d5de;min-width:0;max-width:62ch}
+.note b{color:var(--snow);font-weight:600}
+
+/* controls */
+.btn{appearance:none;border:1px solid var(--line);background:var(--ink-2);color:var(--snow);font:500 13px var(--f-body);padding:9px 14px;border-radius:999px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;white-space:nowrap}
+.btn:hover{border-color:var(--mist)}
+.btn:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.dial{display:grid;gap:8px;padding-top:18px}
+.dial-ticks{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11px;color:var(--mist)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--accent,var(--chinar)) var(--p,0%),var(--line) var(--p,0%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:4px;border-radius:2px;background:var(--accent,var(--chinar))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--snow);border:4px solid var(--accent,var(--chinar));margin-top:-8px}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--snow);border:4px solid var(--accent,var(--chinar))}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding-top:18px}
+.chip{appearance:none;border:1px solid var(--line);background:transparent;color:var(--mist);font:500 12px var(--f-mono);padding:7px 11px;border-radius:4px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--crocus);border-color:var(--crocus);color:#140d24}
+.chip:hover{color:var(--snow)}
+
+/* MAP + TIMELINE */
+.timeline{display:grid;grid-template-columns:15fr 4fr;gap:4px;margin-top:22px}
+.seg{padding:12px 14px;border-radius:4px;min-width:0}
+.seg .eyebrow{color:inherit;opacity:.8}
+.seg strong{display:block;font-family:var(--f-display);font-weight:400;font-size:clamp(16px,2vw,22px);line-height:1.2}
+.seg.dps{background:color-mix(in srgb,var(--chinar) 22%, var(--ink-2));color:#ffd9c9}
+.seg.iust{background:color-mix(in srgb,var(--crocus) 28%, var(--ink-2));color:#e5dcff}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-block:36px;border-bottom:1px solid var(--line)}
+.stat .n{font-family:var(--f-display);font-size:clamp(36px,5vw,64px);line-height:1}
+.stat .l{color:var(--mist);font-size:14px;margin-top:6px}
+
+footer{padding-block:56px 72px;color:var(--mist);font-size:14px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:20px 40px;align-items:start}
+footer p{max-width:64ch}
+
+@media (max-width:760px){
+  .hero{aspect-ratio:auto;height:640px;max-height:none}
+  .chap-head{grid-template-columns:1fr}
+  .plate{aspect-ratio:4/5}
+  .rail{grid-template-columns:1fr auto}
+  .rail .note{grid-column:1/-1;grid-row:2}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  footer .wrap{grid-template-columns:1fr}
+}
+</style>
+
+<header class="hero" aria-label="Dal Lake at dawn, Srinagar">
+  <canvas id="c-dal" aria-hidden="true"></canvas>
+  <div class="hero-copy">
+    <div class="wrap">
+      <span class="eyebrow">A life in three landscapes · 2004 – 2023</span>
+      <h1>From the <em>Dal</em> to Awantipora</h1>
+      <p class="lede">Born to Srinagar's lake and mountains. Fifteen years at Delhi Public School Srinagar, then four years of Computer Science &amp; Engineering on the karewa plateau at IUST. Every frame on this page is generated live in your browser.</p>
+      <div class="coords"><span>34.08° N · 74.80° E</span><span>Dal Lake · 1,583 m</span><span>Zabarwan range, east shore</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="chapter" id="dps" aria-labelledby="h-dps">
+    <div class="wrap">
+      <div class="chap-head">
+        <div><div class="years">2004 → 2019 · 15 years</div><h2 id="h-dps">Delhi Public School, Srinagar</h2></div>
+        <p>Fifteen springs, fifteen chinar autumns, fifteen winters of snow on the school roof. Drag through the years and watch the student grow from a nursery kid with an oversized bag to a Class 12 graduate. The tree is grown by a recursive algorithm; the seasons follow the Kashmiri calendar.</p>
+      </div>
+      <div class="plate"><canvas id="c-dps" aria-label="Illustration of the school years changing season by season"></canvas><span class="tag">Plate II · school years</span></div>
+      <div class="dial">
+        <label class="eyebrow" for="dps-year">Year dial</label>
+        <input id="dps-year" type="range" min="2004" max="2019.99" step="0.01" value="2004.58">
+        <div class="dial-ticks mono"><span>2004</span><span>2007</span><span>2010</span><span>2013</span><span>2016</span><span>2019</span></div>
+      </div>
+      <div class="rail">
+        <div class="readout"><span class="big mono" id="dps-y">2004</span><span class="sub" id="dps-s">Nursery · Autumn</span></div>
+        <p class="note" id="dps-note"></p>
+        <button class="btn" id="dps-play" type="button" aria-pressed="false">▶ Play the years</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="iust" aria-labelledby="h-iust">
+    <div class="wrap">
+      <div class="chap-head">
+        <div><div class="years">2019 → 2023 · B.Tech CSE</div><h2 id="h-iust">Islamic University of Science &amp; Technology, Awantipora</h2></div>
+        <p>A campus on the plateau above the Jhelum, near the 9th-century Avantiswami temple ruins and the saffron fields that bloom violet every October. Each semester adds a constellation to the night sky, and together they wire up into one network of what was learned.</p>
+      </div>
+      <div class="plate"><canvas id="c-iust" aria-label="Night illustration of the university plateau with a growing constellation network"></canvas><span class="tag">Plate III · eight semesters</span></div>
+      <div class="chips" role="group" aria-label="Choose semester" id="sem-chips"></div>
+      <div class="rail">
+        <div class="readout"><span class="big mono" id="sem-n">Sem 8</span><span class="sub" id="sem-y">2023 · Final year</span></div>
+        <p class="note" id="sem-note"></p>
+        <button class="btn" id="sem-play" type="button" aria-pressed="false">▶ Replay the degree</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="route" aria-labelledby="h-route">
+    <div class="wrap">
+      <div class="chap-head">
+        <div><div class="years">Srinagar → Awantipora · along the Jhelum</div><h2 id="h-route">Nineteen years, about thirty kilometres</h2></div>
+        <p>The whole journey on one stylised relief map of the valley. The traveller waits in Srinagar through the school years, then follows the river south-east to Awantipora for the degree. Contour lines are traced from generated terrain with a marching-squares pass.</p>
+      </div>
+      <div class="plate"><canvas id="c-map" aria-label="Stylised relief map with a dot travelling from Srinagar to Awantipora"></canvas><span class="tag" id="map-tag">Plate IV · 2004</span></div>
+      <div class="timeline" aria-label="Timeline: 15 years at school, 4 years at university">
+        <div class="seg dps"><span class="eyebrow mono">2004–2019</span><strong>DPS Srinagar</strong></div>
+        <div class="seg iust"><span class="eyebrow mono">2019–23</span><strong>IUST</strong></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="n mono">19</div><div class="l">years, school to degree</div></div>
+        <div class="stat"><div class="n mono">15</div><div class="l">years at DPS Srinagar</div></div>
+        <div class="stat"><div class="n mono">8</div><div class="l">semesters of CSE at IUST</div></div>
+        <div class="stat"><div class="n mono">≈30</div><div class="l">km from the Dal to the campus</div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>No photographs or stock images. Mountains are sculpted from fractal noise, the lake reflection is a strip-by-strip ripple pass, the chinar is grown branch by branch, and the map contours come from marching squares. Each visit gets a new random seed, so no two viewers see quite the same valley.</p>
+    <button class="btn" id="reseed" type="button">↻ Grow a new valley</button>
+  </div>
+</footer>
+
+<script>
+/* ============ core: rng, noise, canvas plumbing ============ */
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let SEED = (Math.random()*1e9)|0;
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hash(i,s){let h=Math.imul((i|0)^(s|0),2654435761);h^=h>>>13;h=Math.imul(h,1274126177);return((h^h>>>16)>>>0)/4294967296}
+const sm=t=>t*t*(3-2*t), lerp=(a,b,t)=>a+(b-a)*t, clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function noise1(x,s){const i=Math.floor(x),f=x-i;return lerp(hash(i,s),hash(i+1,s),sm(f))}
+function fbm1(x,s,o=5){let v=0,a=.5,f=1,n=0;for(let k=0;k<o;k++){v+=a*noise1(x*f,s+k*97);n+=a;a*=.5;f*=2.03}return v/n}
+function noise2(x,y,s){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi;
+  const h=(a,b)=>hash(Math.imul(a,73856093)^Math.imul(b,19349663),s);
+  const u=sm(xf),v=sm(yf);return lerp(lerp(h(xi,yi),h(xi+1,yi),u),lerp(h(xi,yi+1),h(xi+1,yi+1),u),v)}
+function fbm2(x,y,s,o=5){let v=0,a=.5,f=1,n=0;for(let k=0;k<o;k++){v+=a*noise2(x*f,y*f,s+k*131);n+=a;a*=.5;f*=2.01}return v/n}
+function hex(c){c=c.replace('#','');return[parseInt(c.slice(0,2),16),parseInt(c.slice(2,4),16),parseInt(c.slice(4,6),16)]}
+function mix(c1,c2,t){const a=hex(c1),b=hex(c2);return`rgb(${a.map((v,i)=>Math.round(lerp(v,b[i],t))).join(',')})`}
+function rgba(c,a){const v=hex(c);return`rgba(${v[0]},${v[1]},${v[2]},${a})`}
+function toHex(rgb){return'#'+rgb.map(v=>clamp(Math.round(v),0,255).toString(16).padStart(2,'0')).join('')}
+/* cyclic keyframe colour: keys = [[t,'#hex'],...] ascending over 0..1 */
+function cyc(keys,t){t=((t%1)+1)%1;const n=keys.length;
+  for(let i=0;i<n;i++){const a=keys[i],b=keys[(i+1)%n];let ta=a[0],tb=b[0];if(i===n-1)tb+=1;let tt=t;if(i===n-1&&tt<ta)tt+=1;
+    if(tt>=ta&&tt<tb){const k=sm((tt-ta)/(tb-ta));const A=hex(a[1]),B=hex(b[1]);return toHex(A.map((v,j)=>lerp(v,B[j],k)))}}
+  const a=keys[n-1],b=keys[0];const k=sm((t+1-a[0])/(b[0]+1-a[0]));const A=hex(a[1]),B=hex(b[1]);return toHex(A.map((v,j)=>lerp(v,B[j],k)))}
+
+/* each scene: {setup(), frame(t,dt)}; animated only while on screen */
+const scenes=[];
+function scene(id,def){
+  const cv=document.getElementById(id),ctx=cv.getContext('2d');
+  const S=Object.assign({cv,ctx,w:0,h:0,dpr:1,visible:true,t:0},def);
+  S.resize=()=>{const r=cv.getBoundingClientRect();S.dpr=Math.min(2,devicePixelRatio||1);
+    S.w=Math.max(1,Math.round(r.width));S.h=Math.max(1,Math.round(r.height));
+    cv.width=S.w*S.dpr;cv.height=S.h*S.dpr;ctx.setTransform(S.dpr,0,0,S.dpr,0,0);S.setup&&S.setup();S.draw(0)};
+  S.draw=dt=>{ctx.setTransform(S.dpr,0,0,S.dpr,0,0);ctx.globalAlpha=1;S.frame(S.t,dt)};
+  scenes.push(S);return S}
+function offscreen(S){const o=document.createElement('canvas');o.width=S.w*S.dpr;o.height=S.h*S.dpr;const c=o.getContext('2d');c.setTransform(S.dpr,0,0,S.dpr,0,0);return[o,c]}
+
+/* mountain ridge as polyline */
+function ridge(w,base,amp,freq,seed,o=5){const pts=[];for(let x=0;x<=w+4;x+=4){const n=fbm1(x*freq,seed,o);pts.push([x,base-Math.pow(n,1.5)*amp*1.4])}return pts}
+function fillRidge(c,pts,h,fill){c.beginPath();c.moveTo(0,h);for(const[x,y]of pts)c.lineTo(x,y);c.lineTo(pts[pts.length-1][0],h);c.closePath();c.fillStyle=fill;c.fill()}
+/* snow above a wavy line, clipped to the ridge */
+function snowcap(c,pts,line,col,seed,h){c.save();c.beginPath();c.moveTo(0,h);for(const[x,y]of pts)c.lineTo(x,y);c.lineTo(pts[pts.length-1][0],h);c.closePath();c.clip();
+  c.beginPath();c.moveTo(0,0);const W=pts[pts.length-1][0];c.lineTo(W,0);
+  for(let x=W;x>=0;x-=6){c.lineTo(x,line+(fbm1(x*.02,seed+5,3)-.5)*60+Math.sin(x*.21)*5)}c.closePath();c.fillStyle=col;c.fill();c.restore()}
+
+/* chinar leaf (5-lobed palmate) */
+const LEAF=[[0,-1],[.32,-.62],[.62,-.72],[.55,-.38],[.98,-.12],[.55,.08],[.42,.5],[.12,.3],[0,.62],[-.12,.3],[-.42,.5],[-.55,.08],[-.98,-.12],[-.55,-.38],[-.62,-.72],[-.32,-.62]];
+function leaf(c,x,y,s,rot,col){c.save();c.translate(x,y);c.rotate(rot);c.scale(s,s);c.beginPath();c.moveTo(LEAF[0][0],LEAF[0][1]);
+  for(let i=1;i<=LEAF.length;i++){const p=LEAF[i%LEAF.length];c.lineTo(p[0],p[1])}c.closePath();c.fillStyle=col;c.fill();
+  c.strokeStyle='rgba(70,20,10,.4)';c.lineWidth=.07;c.beginPath();c.moveTo(0,.9);c.lineTo(0,-.85);c.moveTo(0,.15);c.lineTo(.85,-.12);c.moveTo(0,.15);c.lineTo(-.85,-.12);c.stroke();c.restore()}
+
+/* ============ PLATE I · Dal Lake at dawn ============ */
+function shikara(c,x,y,s,dir,t){c.save();c.translate(x,y);c.scale(s*dir,s);
+  c.strokeStyle='rgba(255,220,190,.22)';c.lineWidth=1;for(let k=1;k<4;k++){c.beginPath();c.moveTo(-44-k*22,3+k*2);c.lineTo(-40,3);c.stroke()}
+  c.fillStyle='#24140f';c.beginPath();c.moveTo(-48,-7);c.quadraticCurveTo(-30,7,0,7);c.quadraticCurveTo(30,7,50,-10);c.quadraticCurveTo(28,1,0,0);c.quadraticCurveTo(-28,0,-48,-7);c.fill();
+  c.fillStyle='#b53a2e';c.fillRect(-17,-23,32,4);c.fillStyle='#e9c46a';c.fillRect(-17,-19,32,1.6);
+  c.strokeStyle='#24140f';c.lineWidth=1.4;c.beginPath();for(const px of[-16,-5,5,14]){c.moveTo(px,-19);c.lineTo(px,-1)}c.stroke();
+  c.fillStyle='rgba(200,60,50,.6)';c.fillRect(-16,-18,6,12);c.fillRect(8,-18,6,12);
+  const a=Math.sin(t*2.2)*.45;c.fillStyle='#1b1210';c.beginPath();c.arc(35,-21,3.3,0,7);c.fill();c.fillRect(32,-18,6,12);
+  c.save();c.translate(35,-13);c.rotate(.65+a);c.fillRect(-.8,0,1.6,22);c.beginPath();c.moveTo(0,20);c.bezierCurveTo(5,22,4,30,0,33);c.bezierCurveTo(-4,30,-5,22,0,20);c.fill();c.restore();
+  c.restore()}
+
+scene('c-dal',{
+  setup(){const S=this,{w,h}=S,R=rng(SEED);S.hz=Math.round(h*(w<760?.42:.47));const hz=S.hz,s=SEED%99991;
+    const[o,c]=offscreen(S);S.bg=o;
+    const g=c.createLinearGradient(0,0,0,hz);g.addColorStop(0,'#13243a');g.addColorStop(.38,'#3b4a72');g.addColorStop(.66,'#b9748a');g.addColorStop(.86,'#f0a776');g.addColorStop(1,'#ffd49a');
+    c.fillStyle=g;c.fillRect(0,0,w,hz);
+    S.sun=[w*(.6+R()*.14),hz-h*.09];const sg=c.createRadialGradient(S.sun[0],S.sun[1],0,S.sun[0],S.sun[1],h*.55);
+    sg.addColorStop(0,'rgba(255,240,200,1)');sg.addColorStop(.06,'rgba(255,220,160,.7)');sg.addColorStop(1,'rgba(255,190,140,0)');c.fillStyle=sg;c.fillRect(0,0,w,hz);
+    for(let i=0;i<140;i++){const y=R()*hz*.45;c.fillStyle=`rgba(255,255,255,${(1-y/(hz*.45))*R()*.75})`;c.fillRect(R()*w,y,1.2,1.2)}
+    for(let i=0;i<8;i++){const cy=hz*(.18+R()*.45),cx=R()*w,cw=w*(.12+R()*.3);c.fillStyle=`rgba(255,${185+R()*40|0},${165+R()*30|0},${.12+R()*.18})`;
+      c.beginPath();c.ellipse(cx,cy,cw/2,2+R()*4,0,0,7);c.fill()}
+    const L=[{b:hz-h*.2,a:h*.2,f:.0038,col:'#8f93b8',snow:1},{b:hz-h*.09,a:h*.19,f:.0055,col:'#5d6088'},{b:hz-h*.025,a:h*.13,f:.009,col:'#383f62'},{b:hz,a:h*.05,f:.016,col:'#232a44'}];
+    L.forEach((l,i)=>{const p=ridge(w,l.b,l.a,l.f,s+i*31);
+      const mg=c.createLinearGradient(0,l.b-l.a*1.4,0,hz);mg.addColorStop(0,l.col);mg.addColorStop(1,mix(l.col,'#f2b38a',.3-i*.06));fillRidge(c,p,hz,mg);
+      if(l.snow)snowcap(c,p,l.b-l.a*.75,'rgba(252,238,236,.92)',s,hz);
+      if(l.snow){c.save();c.globalCompositeOperation='source-atop';const lit=c.createLinearGradient(S.sun[0]-w*.3,0,S.sun[0]+w*.3,0);lit.addColorStop(0,'rgba(255,170,140,0)');lit.addColorStop(.5,'rgba(255,190,150,.35)');lit.addColorStop(1,'rgba(255,170,140,0)');c.fillStyle=lit;c.fillRect(0,0,w,l.b);c.restore()}
+      c.fillStyle=`rgba(240,170,140,${.1-i*.02})`;c.fillRect(0,l.b-l.a*.2,w,hz)});
+    // Hari Parbat hill crowned by its fort
+    const hx=w*.16,hw=Math.max(110,w*.15),ht=h*.12;c.fillStyle='#1c2137';c.beginPath();c.moveTo(hx-hw,hz);
+    for(let x=-hw;x<=hw;x+=4){const k=x/hw;c.lineTo(hx+x,hz-ht*Math.pow(Math.cos(k*Math.PI/2),1.3)-noise1(x*.06,s)*5)}c.lineTo(hx+hw,hz);c.fill();
+    const fy=hz-ht-3,fw=Math.max(44,w*.05);c.fillRect(hx-fw/2,fy-13,fw,16);for(let i=0;i<=7;i++)c.fillRect(hx-fw/2+i*(fw/7)-2,fy-18,4,6);
+    c.fillRect(hx-fw*.34,fy-25,7,14);c.fillRect(hx+fw*.26,fy-23,7,12);
+    // poplars on the shoreline
+    for(let i=0;i<80;i++){const x=R()*w;if(Math.abs(x-hx)<hw*.55)continue;const th=8+R()*24;c.fillStyle='#161b2e';c.beginPath();c.ellipse(x,hz-th/2,1.5+R()*1.6,th/2,0,0,7);c.fill()}
+    // houseboats moored along the right shore
+    const bh=Math.max(10,h*.03);let bx=w*.46;while(bx<w){const bw=w*.055+R()*w*.03;
+      c.fillStyle='#2a1c18';c.fillRect(bx,hz-bh,bw,bh);
+      c.fillStyle='#3a2620';c.beginPath();c.moveTo(bx-4,hz-bh);c.lineTo(bx+bw*.14,hz-bh*1.9);c.lineTo(bx+bw*.86,hz-bh*1.9);c.lineTo(bx+bw+4,hz-bh);c.fill();
+      c.fillStyle='rgba(255,200,120,.3)';c.fillRect(bx+2,hz-bh*1.05,bw-4,1.2);
+      for(let k=0;k<5;k++)if(R()<.72){c.fillStyle=`rgba(255,${190+R()*40|0},110,${.6+R()*.4})`;c.fillRect(bx+bw*(.08+k*.18),hz-bh*.75,bw*.09,bh*.4)}
+      bx+=bw+8+R()*20}
+  },
+  frame(t){const S=this,{ctx:c,w,h,hz}=S;c.drawImage(S.bg,0,0,w,h);
+    const lg=c.createLinearGradient(0,hz,0,h);lg.addColorStop(0,'#6a5a78');lg.addColorStop(.35,'#2a334d');lg.addColorStop(1,'#0e1826');c.fillStyle=lg;c.fillRect(0,hz,w,h-hz);
+    // reflection: mirrored strips displaced by a travelling ripple
+    const rows=h-hz,step=2,d=S.dpr;
+    for(let y=0;y<rows;y+=step){const k=y/rows,sy=hz-y*(1+k*.25)-step;if(sy<0)break;
+      const off=Math.sin(y*.32-t*2.1+Math.sin(y*.04+t*.7)*2)*(1+k*7)+(noise1(y*.15+t*1.3,7)-.5)*k*12;
+      c.globalAlpha=.6*(1-k*.7);c.drawImage(S.bg,0,sy*d,w*d,step*d,off,hz+y,w,step+.6)}
+    c.globalAlpha=1;
+    for(let i=0;i<110;i++){const k=hash(i,3),y=hz+3+Math.pow(k,1.5)*(h-hz)*.85,sp=6+k*w*.07;const x=S.sun[0]+(hash(i,5)-.5)*sp*2+Math.sin(t*1.4+i)*4;
+      const a=(.5+.5*Math.sin(t*3+i*1.7))*(1-k)*.85;c.fillStyle=`rgba(255,228,175,${a})`;c.fillRect(x,y,3+k*16,1.3)}
+    for(let i=0;i<28;i++){const x=hash(i,11)*w*.42,y=h*.85+hash(i,12)*h*.13,r=6+hash(i,13)*13;c.fillStyle='rgba(38,68,52,.9)';c.beginPath();c.ellipse(x,y,r,r*.32,0,.3,Math.PI*2-.15);c.fill();
+      if(i%5===0){c.fillStyle='rgba(242,155,185,.95)';c.beginPath();c.ellipse(x+r*.2,y-r*.32,r*.22,r*.36,-.2,0,7);c.ellipse(x+r*.38,y-r*.28,r*.2,r*.32,.4,0,7);c.fill()}}
+    for(let i=0;i<3;i++){const sp=.011+i*.006,dir=i%2?-1:1,p=((t*sp+hash(i,21))%1+1)%1,x=dir>0?-140+p*(w+280):w+140-p*(w+280);
+      const y=hz+(h-hz)*(.1+i*.13),sc=(.55+i*.38)*Math.min(1.2,w/1100+.4);shikara(c,x,y+Math.sin(t*1.2+i)*1.2,sc,dir,t+i)}
+    for(let i=0;i<4;i++){const y=hz-8+i*10,x=((t*7*(i+1)+i*320)%(w+700))-350;const mg=c.createRadialGradient(x,y,0,x,y,w*.35);mg.addColorStop(0,'rgba(255,228,222,.15)');mg.addColorStop(1,'rgba(255,228,222,0)');c.fillStyle=mg;c.fillRect(0,y-60,w,120)}
+    for(let i=0;i<14;i++){const sp=12+hash(i,31)*18,fall=((t*sp+hash(i,32)*h*1.5)%(h*1.3))-h*.15,x=hash(i,33)*w+Math.sin(t*.8+i)*40;
+      leaf(c,x,fall,5+hash(i,34)*7,t*(hash(i,35)-.5)*2+i,['#e4602f','#c8402a','#f08a3c','#b8322a'][i%4])}
+  }
+});
+
+/* ============ PLATE II · DPS Srinagar, 2004–2019 ============ */
+const CLASSES=['Nursery','LKG','UKG','Class 1','Class 2','Class 3','Class 4','Class 5','Class 6','Class 7','Class 8','Class 9','Class 10','Class 11','Class 12'];
+const DPS_NOTES=[
+ '<b>2004.</b> First day. The school bag is nearly as tall as its owner.',
+ 'Crayons, rhymes and the first friends, some of whom will stay for all fifteen years.',
+ 'Alphabet charts on the wall, and the long Kashmiri winter vacation to look forward to.',
+ '<b>Class 1.</b> Ruled notebooks, a real timetable, homework that gets checked.',
+ 'Lunch boxes traded under the chinar while its leaves turn red.',
+ 'Tables recited in chorus. Snowball fights at break once the roof turns white.',
+ 'First science projects: cardboard models and carefully labelled diagrams.',
+ 'Halfway there. Annual-day rehearsals and sports day on the ground.',
+ '<b>Middle school.</b> New subjects, new teachers, a heavier bag.',
+ 'Computer periods start to feel like the best part of the week.',
+ '<b>September 2014.</b> The Jhelum floods Srinagar, and school stays shut for weeks. The city rebuilds.',
+ 'Back to routine. Talk of board exams begins in the corridors.',
+ '<b>Class 10 boards.</b> The first big exam, and the first big result.',
+ 'Science stream: physics, chemistry, maths, and problem sets late into the night.',
+ '<b>Class 12, 2019.</b> Board exams, farewell, and one last walk out through the gate.'];
+const SEASONS=['Spring','Summer','Autumn','Winter'];
+const MONTHS=['Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb'];
+const canopyCol=f=>cyc([[0,'#b9dc8a'],[.18,'#6fae4a'],[.32,'#3f8a3c'],[.5,'#5d8a35'],[.58,'#e08a2c'],[.66,'#e4602f'],[.74,'#b8322a'],[.82,'#7a3a22']],f);
+const skyTop=f=>cyc([[0,'#6aa6d8'],[.3,'#4f95dc'],[.55,'#5f8fc0'],[.7,'#7d93b4'],[.85,'#9aa8b8'],[.97,'#8aa9cc']],f);
+const skyLow=f=>cyc([[0,'#d6ecf5'],[.3,'#cfe6f6'],[.55,'#f2d3a0'],[.7,'#f0c18e'],[.85,'#dfe4e8'],[.97,'#e4eef2']],f);
+const groundCol=f=>cyc([[0,'#86b85c'],[.25,'#4f8f3e'],[.52,'#7d8a3c'],[.68,'#a98a45'],[.8,'#e9eef0'],[.94,'#e4ebec']],f);
+function density(f){return f<.2?.35+f/.2*.65:f<.62?1:f<.8?1-(f-.62)/.18:f>.95?(f-.95)/.05*.35:0}
+function snowAmt(f){return f<.78?0:f<.83?(f-.78)/.05:f<.94?1:f<.98?1-(f-.94)/.04:0}
+
+const dps=scene('c-dps',{year:2004.58,
+  setup(){const S=this,{w,h}=S,R=rng(SEED+7);S.gy=h*(w<600?.72:.74);
+    // static far mountains (transparent layer)
+    const[o,c]=offscreen(S);S.mt=o;const s=(SEED+11)%99991;
+    [[S.gy-h*.26,h*.2,.004,'#9aa6c4',1],[S.gy-h*.12,h*.16,.007,'#6f7d9e',0],[S.gy-h*.02,h*.08,.014,'#4e5f7e',0]].forEach(([b,a,f,col,sn],i)=>{
+      const p=ridge(w,b,a,f,s+i*17);fillRidge(c,p,S.gy+2,col);if(sn)snowcap(c,p,b-a*.7,'rgba(250,250,252,.95)',s,S.gy)});
+    // grow the chinar: recursive branching
+    const narrow=w<600;S.tree={segs:[],tips:[]};const tx=narrow?w*.2:w*.17,len=h*(narrow?.15:.19);
+    (function grow(x,y,a,l,wd,d){const x2=x+Math.cos(a)*l,y2=y+Math.sin(a)*l;S.tree.segs.push([x,y,x2,y2,wd,d]);
+      if(d>=8||l<5){S.tree.tips.push([x2,y2]);return}
+      const n=R()<.28&&d>1?3:2;for(let i=0;i<n;i++){const spread=(.32+R()*.32)*(i===0?-1:i===1?1:(R()-.5)*.6);
+        grow(x2,y2,a+spread+(R()-.5)*.18-(a+Math.PI/2)*.08,l*(.7+R()*.12),wd*.68,d+1)}})(tx,S.gy+2,-Math.PI/2+(R()-.5)*.1,len,Math.max(8,w*.016),0);
+    S.leaves=[];for(const[x,y]of S.tree.tips)for(let k=0;k<4;k++)S.leaves.push({x:x+(R()-.5)*22,y:y+(R()-.5)*18,r:R(),s:4+R()*4,rot:R()*6.3,v:(R()-.5)*.25});
+    S.windows=[];for(let i=0;i<60;i++)S.windows.push(R());
+  },
+  frame(t){const S=this,{ctx:c,w,h,gy}=S,y=S.year,f=y-Math.floor(y),idx=clamp(Math.floor(y-2004),0,14),ageK=clamp((y-2004)/15.99,0,1),dn=density(f),sn=snowAmt(f);
+    const narrow=w<600;
+    // sky
+    const sg=c.createLinearGradient(0,0,0,gy);sg.addColorStop(0,skyTop(f));sg.addColorStop(1,skyLow(f));c.fillStyle=sg;c.fillRect(0,0,w,gy+2);
+    c.fillStyle=`rgba(255,246,220,${.85-sn*.5})`;c.beginPath();c.arc(w*.82,h*.14,h*.045,0,7);c.fill();
+    c.drawImage(S.mt,0,0,w,h);
+    // ground and path
+    const gc=groundCol(f);c.fillStyle=gc;c.fillRect(0,gy,w,h-gy);
+    c.fillStyle=sn>.5?'#d6dde2':'rgba(120,100,80,.35)';c.beginPath();c.moveTo(w*.62,gy+4);c.lineTo(w*.7,gy+4);c.lineTo(w*.95,h);c.lineTo(w*.2,h);c.closePath();c.fill();
+    // school building with Kashmiri pitched tin roof
+    const bx=narrow?w*.46:w*.44,bw=narrow?w*.52:w*.46,bh=h*.2,by=gy-bh,floors=3;
+    c.fillStyle='#d9c8ad';c.fillRect(bx,by,bw,bh);c.fillStyle='#b9a688';c.fillRect(bx,by+bh-6,bw,6);
+    for(let fl=0;fl<floors;fl++)c.fillRect(bx,by+fl*(bh/floors),bw,2);
+    const cols=Math.max(5,Math.round(bw/38));let wi=0;
+    for(let fl=0;fl<floors;fl++)for(let k=0;k<cols;k++){const wx=bx+bw*(k+.25)/cols,wy=by+fl*(bh/floors)+bh/floors*.25,ww=bw/cols*.5,wh=bh/floors*.5;
+      c.fillStyle='#7b4b2e';c.fillRect(wx-2,wy-2,ww+4,wh+4);const lit=S.windows[wi++%60]<.35&&sn>.3;c.fillStyle=lit?'#ffd88a':'#3d5a6e';c.fillRect(wx,wy,ww,wh);
+      c.fillStyle='rgba(255,255,255,.25)';c.fillRect(wx,wy,ww*.35,wh)}
+    const rh=h*.075;c.fillStyle=sn>.5?mix('#3f6d55','#f4f7f8',sn):'#3f6d55';c.beginPath();c.moveTo(bx-10,by);c.lineTo(bx+bw*.08,by-rh);c.lineTo(bx+bw*.92,by-rh);c.lineTo(bx+bw+10,by);c.closePath();c.fill();
+    c.strokeStyle='rgba(0,0,0,.15)';c.lineWidth=1;for(let x=bx;x<bx+bw;x+=7){c.beginPath();c.moveTo(x,by);c.lineTo(lerp(bx+bw*.08,bx+bw*.92,(x-bx)/bw),by-rh);c.stroke()}
+    // gate pillars and arch
+    const gx=bx+bw*.5,gw=Math.max(54,bw*.22),gh=h*.11;c.fillStyle='#a8593a';c.fillRect(gx-gw/2-10,gy-gh,10,gh);c.fillRect(gx+gw/2,gy-gh,10,gh);
+    c.strokeStyle='#2c2a2a';c.lineWidth=2;c.beginPath();c.moveTo(gx-gw/2,gy-gh*.85);c.quadraticCurveTo(gx,gy-gh*1.15,gx+gw/2,gy-gh*.85);c.stroke();
+    for(let k=1;k<9;k++){const x=gx-gw/2+gw*k/9;c.beginPath();c.moveTo(x,gy);c.lineTo(x,gy-gh*.85-Math.sin(k/9*Math.PI)*gh*.22);c.stroke()}
+    // boundary wall
+    c.fillStyle='#c4b394';c.fillRect(narrow?w*.3:w*.3,gy-h*.035,gx-gw/2-10-(narrow?w*.3:w*.3),h*.035);c.fillRect(gx+gw/2+10,gy-h*.035,w,h*.035);
+    if(sn>0){c.fillStyle=`rgba(250,252,253,${sn})`;c.fillRect(bx-10,by-3,bw+20,4);c.fillRect(w*.3,gy-h*.035-3,w,4)}
+    // chinar: branches then leaves
+    const sway=Math.sin(t*1.1)*1.5;
+    for(const[x1,y1,x2,y2,wd,d]of S.tree.segs){const k=d/8,s1=sway*k,s2=sway*(k+.12);c.strokeStyle=mix('#4a3a33','#6a5850',k);c.lineWidth=wd;c.lineCap='round';c.beginPath();c.moveTo(x1+s1,y1);c.lineTo(x2+s2,y2);c.stroke();
+      if(sn>0&&wd>1.5){c.strokeStyle=`rgba(250,252,253,${sn*.9})`;c.lineWidth=wd*.35;c.beginPath();c.moveTo(x1+s1,y1-wd*.35);c.lineTo(x2+s2,y2-wd*.35);c.stroke()}}
+    const base=canopyCol(f);
+    for(const L of S.leaves){if(L.r>dn)continue;const col=L.r<.33?mix(base,'#ffffff',.12):L.r<.66?base:mix(base,'#000000',.15);
+      leaf(c,L.x+sway+Math.sin(t*1.6+L.x*.05)*1.4,L.y,L.s*(.55+.45*Math.min(1,dn*1.6))*Math.min(1.3,w/900+.3),L.rot+Math.sin(t+L.x)*.1,col)}
+    if(sn>0){c.fillStyle=`rgba(255,255,255,${sn})`;c.beginPath();c.ellipse(S.tree.segs[0][0],gy+3,w*.09,5,0,0,7);c.fill()}
+    // the student, growing year by year
+    const sx=narrow?w*.44:w*.38,H=h*(.12+.2*ageK),fy=h*(narrow?.9:.92),walking=S.playing;
+    // growth chart post: one tick per completed year
+    const px=sx+H*.42+16;c.fillStyle='rgba(30,25,25,.55)';c.fillRect(px,fy-h*.33,3,h*.33);
+    for(let i=0;i<=idx;i++){const hh=h*(.12+.2*clamp(i/15.99,0,1));c.fillStyle=i===idx?'#eab354':'rgba(30,25,25,.6)';c.fillRect(px-(i===idx?7:4),fy-hh,i===idx?17:11,i===idx?2.5:1.5)}
+    c.font=`500 ${Math.max(10,h*.022)}px "JetBrains Mono", monospace`;c.fillStyle='rgba(20,18,18,.85)';c.fillText(String(Math.floor(y)),px+12,fy-H-3);
+    drawStudent(c,sx,fy,H,ageK,sn>.4||(f>.86||f<.02),walking?t:0,idx);
+    // particles: blossom petals in spring, leaves in autumn, snow in winter
+    if(f<.16)for(let i=0;i<40;i++){const p=((t*14+hash(i,41)*h)%(h*1.1)),x=(hash(i,42)*w+t*20+Math.sin(t+i)*30)%w;c.fillStyle='rgba(255,214,226,.9)';c.beginPath();c.ellipse(x,p,3,1.8,t+i,0,7);c.fill()}
+    if(f>.56&&f<.8)for(let i=0;i<24*Math.min(1,(f-.56)*8);i++){const p=((t*(18+hash(i,51)*16)+hash(i,52)*h)%(h*1.1))-h*.05,x=S.tree.segs[0][0]+(hash(i,53)-.3)*w*.5+Math.sin(t*.9+i)*30;
+      leaf(c,x,p,4+hash(i,54)*4,t*(hash(i,55)-.5)*3+i,['#e4602f','#c8402a','#f08a3c'][i%3])}
+    if(f>.79&&f<.97)for(let i=0;i<160;i++){const sp=20+hash(i,61)*30,p=((t*sp+hash(i,62)*h)%(h*1.05)),x=(hash(i,63)*w+Math.sin(t*.7+i)*20);c.fillStyle='rgba(255,255,255,.9)';c.beginPath();c.arc(x,p,1+hash(i,64)*2,0,7);c.fill()}
+    // flood waters, September 2014
+    if(idx===10&&f>.48&&f<.6){const k=Math.sin((f-.48)/.12*Math.PI);c.fillStyle=`rgba(110,95,70,${.55*k})`;c.fillRect(0,gy-h*.04*k,w,h);
+      c.strokeStyle=`rgba(255,255,255,${.3*k})`;for(let i=0;i<14;i++){const yy=gy-h*.04*k+8+i*12;c.beginPath();for(let x=0;x<w;x+=10)c.lineTo(x,yy+Math.sin(x*.05+t*2+i)*2);c.stroke()}}
+  }
+});
+function drawStudent(c,x,fy,H,ageK,pheran,t,idx){const hr=H*(.12-.035*ageK),sw=Math.sin(t*6)*.35,bob=t?Math.abs(Math.sin(t*6))*H*.012:0;
+  c.save();c.translate(x,fy-bob);
+  c.fillStyle='rgba(0,0,0,.18)';c.beginPath();c.ellipse(0,bob,H*.22,H*.03,0,0,7);c.fill();
+  const legH=H*(.4+ageK*.06),torso=H-legH-hr*2;
+  // legs
+  c.strokeStyle='#4a4f5a';c.lineWidth=H*.075;c.lineCap='round';
+  for(const s of[1,-1]){c.beginPath();c.moveTo(0,-legH);c.lineTo(Math.sin(sw*s)*legH*.5,-H*.02);c.stroke()}
+  c.fillStyle='#1d1a19';for(const s of[1,-1]){c.beginPath();c.ellipse(Math.sin(sw*s)*legH*.5+H*.02,-H*.015,H*.05,H*.022,0,0,7);c.fill()}
+  // school bag
+  const bagC=idx<3?'#d9452f':idx<9?'#2f6fb8':'#2d3540';c.fillStyle=bagC;
+  const bw=H*(.24-.06*ageK),bh=H*(.28-.08*ageK);c.beginPath();c.roundRect(-bw-H*.03,-legH-torso*.95,bw,bh,3);c.fill();
+  // torso: uniform shirt or winter pheran
+  if(pheran){c.fillStyle='#6b5a4c';c.beginPath();c.moveTo(-H*.12,-legH-torso);c.lineTo(H*.12,-legH-torso);c.lineTo(H*.16,-legH*.45);c.lineTo(-H*.16,-legH*.45);c.closePath();c.fill();
+    c.strokeStyle='#c9a24a';c.lineWidth=1.2;c.beginPath();c.moveTo(-H*.05,-legH-torso+2);c.lineTo(0,-legH-torso*.7);c.lineTo(H*.05,-legH-torso+2);c.stroke();
+    c.beginPath();c.moveTo(-H*.15,-legH*.5);c.lineTo(H*.15,-legH*.5);c.stroke()}
+  else{c.fillStyle='#e8eef6';c.beginPath();c.roundRect(-H*.11,-legH-torso,H*.22,torso+H*.02,4);c.fill();
+    c.fillStyle='#8a1c2b';c.beginPath();c.moveTo(-H*.015,-legH-torso+2);c.lineTo(H*.015,-legH-torso+2);c.lineTo(H*.02,-legH-torso*.35);c.lineTo(0,-legH-torso*.28);c.lineTo(-H*.02,-legH-torso*.35);c.fill()}
+  // arms (inside pheran in winter, the Kashmiri way)
+  if(!pheran){c.strokeStyle='#e8eef6';c.lineWidth=H*.06;for(const s of[1,-1]){c.beginPath();c.moveTo(s*H*.1,-legH-torso*.9);c.lineTo(s*H*.13+Math.sin(-sw*s)*H*.08,-legH-torso*.25);c.stroke()}
+    c.fillStyle='#e0b394';for(const s of[1,-1]){c.beginPath();c.arc(s*H*.13+Math.sin(-sw*s)*H*.08,-legH-torso*.2,H*.03,0,7);c.fill()}}
+  // head + hair
+  const hy=-legH-torso-hr*.95;c.fillStyle='#e0b394';c.beginPath();c.arc(0,hy,hr,0,7);c.fill();
+  c.fillStyle='#231a16';c.beginPath();c.arc(0,hy-hr*.15,hr*1.02,Math.PI*1.02,Math.PI*1.98);c.fill();c.fillRect(-hr*1.02,hy-hr*.2,hr*.25,hr*.5);
+  if(pheran){c.fillStyle='#3d4b6a';c.beginPath();c.arc(0,hy-hr*.25,hr*1.05,Math.PI,0);c.fill();c.fillRect(-hr*1.05,hy-hr*.3,hr*2.1,hr*.22)}
+  c.fillStyle='#231a16';c.beginPath();c.arc(hr*.38,hy+hr*.05,hr*.09,0,7);c.arc(-hr*.05,hy+hr*.05,hr*.09,0,7);c.fill();
+  c.restore()}
+
+const dpsIn=document.getElementById('dps-year'),dpsPlay=document.getElementById('dps-play');
+function dpsSync(){const y=dps.year,f=y-Math.floor(y),idx=clamp(Math.floor(y-2004),0,14),m=Math.floor(f*12);
+  document.getElementById('dps-y').textContent=Math.floor(y);
+  document.getElementById('dps-s').textContent=`${CLASSES[idx]} · ${SEASONS[Math.floor(f*4)]} · ${MONTHS[m]} · year ${idx+1} of 15`;
+  document.getElementById('dps-note').innerHTML=DPS_NOTES[idx];
+  dpsIn.style.setProperty('--p',((y-2004)/15.99*100)+'%')}
+dpsIn.addEventListener('input',()=>{dps.year=+dpsIn.value;dps.playing=false;dpsPlay.textContent='▶ Play the years';dpsPlay.setAttribute('aria-pressed','false');dpsSync();dps.draw(0)});
+dpsPlay.addEventListener('click',()=>{dps.playing=!dps.playing;if(dps.playing&&dps.year>2019.9)dps.year=2004;dpsPlay.textContent=dps.playing?'❚❚ Pause':'▶ Play the years';dpsPlay.setAttribute('aria-pressed',String(dps.playing))});
+dps.tick=dt=>{if(!dps.playing)return;dps.year=Math.min(2019.99,dps.year+dt/3.2);dpsIn.value=dps.year.toFixed(2);dpsSync();
+  if(dps.year>=2019.99){dps.playing=false;dpsPlay.textContent='↺ Replay the years';dpsPlay.setAttribute('aria-pressed','false')}};
+dpsSync();
+
+/* ============ PLATE III · IUST Awantipora, 2019–2023 ============ */
+const SEMS=[
+ {t:'Programming in C',y:'Autumn 2019',n:'<b>Semester 1.</b> First lines of C in the lab on the plateau, with the Jhelum below.'},
+ {t:'Discrete Mathematics',y:'Spring 2020',n:'<b>Semester 2.</b> Sets, logic and graphs. The pandemic moves classes online, and the degree carries on from home.'},
+ {t:'Data Structures',y:'Autumn 2020',n:'<b>Semester 3.</b> Stacks, queues, trees and linked lists. The ideas behind this very sky.'},
+ {t:'Algorithms & DBMS',y:'Spring 2021',n:'<b>Semester 4.</b> Big-O, sorting, SQL and normal forms, still mostly through a screen.'},
+ {t:'Operating Systems',y:'Autumn 2021',n:'<b>Semester 5.</b> Back on campus. Processes, scheduling, memory and deadlocks.'},
+ {t:'Computer Networks',y:'Spring 2022',n:'<b>Semester 6.</b> Packets, protocols and the layers that connect a valley to the world.'},
+ {t:'AI & Machine Learning',y:'Autumn 2022',n:'<b>Semester 7.</b> Models that learn from data. Saffron fields bloom violet below the campus in October.'},
+ {t:'Major Project',y:'Spring 2023',n:'<b>Semester 8.</b> The final project ties every earlier constellation together. B.Tech in Computer Science &amp; Engineering, 2023.'}];
+
+const iust=scene('c-iust',{sem:8,
+  setup(){const S=this,{w,h}=S,R=rng(SEED+101),s=(SEED+101)%99991,narrow=w<600;S.narrow=narrow;
+    const[o,c]=offscreen(S);S.bg=o;const hz=h*.62;S.hz=hz;
+    const g=c.createLinearGradient(0,0,0,hz);g.addColorStop(0,'#070b1d');g.addColorStop(.55,'#1a1f4a');g.addColorStop(.88,'#3d2f6b');g.addColorStop(1,'#6a4a7d');c.fillStyle=g;c.fillRect(0,0,w,h);
+    // Milky Way band
+    for(let i=0;i<1400;i++){const u=R(),x=u*w,yb=lerp(h*.05,h*.4,u)+(R()+R()+R()-1.5)*h*.09;c.fillStyle=`rgba(${200+R()*55|0},${200+R()*40|0},255,${R()*.35})`;c.fillRect(x,yb,R()<.1?1.5:.8,R()<.1?1.5:.8)}
+    S.moon=[w*(narrow?.8:.86),h*.13,Math.max(14,h*.04)];
+    const mg=c.createRadialGradient(S.moon[0],S.moon[1],0,S.moon[0],S.moon[1],S.moon[2]*8);mg.addColorStop(0,'rgba(220,225,255,.35)');mg.addColorStop(1,'rgba(220,225,255,0)');c.fillStyle=mg;c.fillRect(0,0,w,h);
+    c.fillStyle='#f3f0e4';c.beginPath();c.arc(S.moon[0],S.moon[1],S.moon[2],0,7);c.fill();
+    c.fillStyle='rgba(180,175,160,.35)';for(let i=0;i<6;i++){c.beginPath();c.arc(S.moon[0]+(R()-.5)*S.moon[2],S.moon[1]+(R()-.5)*S.moon[2],S.moon[2]*(.1+R()*.2),0,7);c.fill()}
+    // moonlit Pir Panjal
+    const p1=ridge(w,hz-h*.12,h*.15,.0045,s);fillRidge(c,p1,h,'#2c3260');snowcap(c,p1,hz-h*.2,'rgba(200,208,240,.75)',s,h);
+    const p2=ridge(w,hz-h*.03,h*.1,.008,s+3);fillRidge(c,p2,h,'#1d2247');
+    // valley floor + the Jhelum, winding and catching the moon
+    c.fillStyle='#161a38';c.fillRect(0,hz,w,h-hz);
+    S.river=[];for(let x=-20;x<=w+20;x+=6){S.river.push([x,hz+h*.05+Math.sin(x*.006+s)*h*.025+(fbm1(x*.01,s+9,3)-.5)*h*.03])}
+    c.beginPath();S.river.forEach(([x,y],i)=>i?c.lineTo(x,y-h*.012):c.moveTo(x,y-h*.012));for(let i=S.river.length-1;i>=0;i--){const[x,y]=S.river[i];c.lineTo(x,y+h*.012)}
+    const rg=c.createLinearGradient(0,0,w,0);rg.addColorStop(0,'#3a4a80');rg.addColorStop(.5,'#8d9ad0');rg.addColorStop(1,'#3a4a80');c.fillStyle=rg;c.fill();
+    // Avantiswami temple ruins (9th c.) on the left: plinth, columns, broken pediment
+    const tx=narrow?w*.04:w*.08,tw=narrow?w*.3:w*.18,ty=hz+h*.1;c.fillStyle='#2a2747';
+    for(let k=0;k<3;k++)c.fillRect(tx-k*6,ty-k*-0+k*5,tw+k*12,5);
+    const nc=6;for(let k=0;k<nc;k++){const cx=tx+tw*(k+.5)/nc,chh=h*(.06+R()*.035)*(k===2?.5:1);c.fillRect(cx-tw*.025,ty-chh,tw*.05,chh);c.fillRect(cx-tw*.04,ty-chh-3,tw*.08,3)}
+    c.beginPath();c.moveTo(tx+tw*.05,ty-h*.1);c.lineTo(tx+tw*.32,ty-h*.15);c.lineTo(tx+tw*.4,ty-h*.12);c.lineTo(tx+tw*.36,ty-h*.1);c.fill();
+    c.fillStyle='rgba(200,190,255,.12)';c.fillRect(tx,ty-h*.1,tw,1);
+    // karewa plateau with campus blocks
+    const px0=narrow?w*.38:w*.42,px1=w+10,pt=hz+h*.02;S.plateau=[px0,pt];c.fillStyle='#14173a';c.beginPath();c.moveTo(px0-w*.08,hz+h*.16);c.lineTo(px0,pt);c.lineTo(px1,pt);c.lineTo(px1,hz+h*.2);c.closePath();c.fill();
+    S.wins=[];let x=px0+8;while(x<w-10){const bw=w*(.03+R()*.05),bh=h*(.04+R()*.07);c.fillStyle=R()<.5?'#1e2250':'#232860';c.fillRect(x,pt-bh,bw,bh);
+      c.fillStyle='#181c44';c.beginPath();c.moveTo(x-2,pt-bh);c.lineTo(x+bw/2,pt-bh-bh*.18);c.lineTo(x+bw+2,pt-bh);c.fill();
+      for(let yy=pt-bh+5;yy<pt-6;yy+=8)for(let xx=x+3;xx<x+bw-4;xx+=6)S.wins.push([xx,yy,R()]);
+      x+=bw+3+R()*14;if(R()<.35){c.fillStyle='#0f1230';c.beginPath();c.ellipse(x-1,pt-8,5,9,0,0,7);c.fill()}}
+    // saffron crocus field, sorted back to front
+    S.flowers=[];const nf=narrow?190:320;for(let i=0;i<nf;i++){const yy=lerp(hz+h*.2,h*1.02,Math.pow(R(),.8));S.flowers.push([R()*w,yy,R()])}S.flowers.sort((a,b)=>a[1]-b[1]);
+    c.fillStyle='#120f2a';c.beginPath();c.moveTo(0,hz+h*.19);for(let x2=0;x2<=w;x2+=8)c.lineTo(x2,hz+h*.19+Math.sin(x2*.01)*4);c.lineTo(w,h);c.lineTo(0,h);c.fill();
+    for(let i=0;i<6;i++){c.strokeStyle='rgba(80,60,110,.35)';c.lineWidth=1;c.beginPath();const yy=hz+h*.22+i*h*.035*(1+i*.4);c.moveTo(0,yy);c.lineTo(w,yy+i*3);c.stroke()}
+    // constellation network: one cluster per semester along an arc
+    S.nodes=[];S.edges=[];S.cent=[];
+    for(let k=0;k<8;k++){const u=(k+.5)/8,cx=lerp(w*.07,w*.93,u),cy=h*(.12+.2*Math.pow(Math.abs(u-.5)*2,1.6))+(k%2?h*.06:0)+(narrow?(k%2?h*.04:-h*.01):0);S.cent.push([cx,cy]);
+      const n=4+Math.floor(R()*3),base=S.nodes.length,rad=Math.min(w*.05,h*.08);
+      for(let i=0;i<n;i++){const a=R()*6.28,r=rad*(.25+R()*.75);S.nodes.push({x:cx+Math.cos(a)*r,y:cy+Math.sin(a)*r*.8,k,m:R()})}
+      for(let i=1;i<n;i++){let best=base,bd=1e9;for(let j=base;j<base+i;j++){const d=Math.hypot(S.nodes[base+i].x-S.nodes[j].x,S.nodes[base+i].y-S.nodes[j].y);if(d<bd){bd=d;best=j}}S.edges.push([best,base+i,k,0])}
+      if(k>0){let a=0,b=0,bd=1e9;for(let i=base;i<S.nodes.length;i++)for(let j=0;j<base;j++)if(S.nodes[j].k===k-1){const d=Math.hypot(S.nodes[i].x-S.nodes[j].x,S.nodes[i].y-S.nodes[j].y);if(d<bd){bd=d;a=j;b=i}}S.edges.push([a,b,k,1])}}
+    // capstone: semester 8 links back to every earlier cluster
+    const last=S.nodes.findIndex(n=>n.k===7);for(let k=0;k<6;k++){const j=S.nodes.findIndex(n=>n.k===k);S.edges.push([j,last,7,2])}
+  },
+  frame(t){const S=this,{ctx:c,w,h,hz}=S,sem=S.sem;c.drawImage(S.bg,0,0,w,h);
+    // twinkling stars
+    for(let i=0;i<220;i++){const x=hash(i,201)*w,y=hash(i,202)*hz*.95,a=.3+.7*Math.abs(Math.sin(t*(.5+hash(i,203)*2)+i));c.fillStyle=`rgba(255,255,255,${a*.8})`;c.fillRect(x,y,hash(i,204)<.15?1.8:1,hash(i,204)<.15?1.8:1)}
+    // shooting star every ~7s
+    const ph=(t%7)/7;if(ph<.12){const k=ph/.12,sx=w*(.2+hash(Math.floor(t/7),9)*.5),sy=h*.08;const x=sx+k*w*.25,y=sy+k*h*.12;const gr=c.createLinearGradient(x,y,x-60,y-28);gr.addColorStop(0,`rgba(255,255,255,${1-k})`);gr.addColorStop(1,'rgba(255,255,255,0)');c.strokeStyle=gr;c.lineWidth=1.5;c.beginPath();c.moveTo(x,y);c.lineTo(x-60,y-28);c.stroke()}
+    // river shimmer under the moon
+    for(let i=0;i<60;i++){const idx=Math.floor(hash(i,211)*S.river.length),[x,y]=S.river[idx];const a=(.5+.5*Math.sin(t*2.5+i*2.1))*.7;c.fillStyle=`rgba(230,235,255,${a})`;c.fillRect(x,y+(hash(i,212)-.5)*h*.015,4+hash(i,213)*8,1)}
+    // campus windows light up as the degree progresses
+    const lit=clamp(sem/8,0,1)*.75+.1;for(const[x,y,r]of S.wins){if(r<lit){const f=.75+.25*Math.sin(t*.7+r*40);c.fillStyle=`rgba(255,${200+r*40|0},120,${f})`;c.fillRect(x,y,3,3.5)}}
+    // constellations
+    c.lineCap='round';
+    for(const[a,b,k,type]of S.edges){const p=clamp(sem-k-(type?0.35:0),0,1)/(type?0.65:1);if(p<=0)continue;const A=S.nodes[a],B=S.nodes[b],pp=Math.min(1,p);
+      c.strokeStyle=type===2?`rgba(234,179,84,${.32*pp})`:type===1?`rgba(170,150,240,${.55*pp})`:`rgba(200,190,255,${.7*pp})`;c.lineWidth=type===2?1:1.3;
+      if(type===2)c.setLineDash([3,5]);c.beginPath();c.moveTo(A.x,A.y);c.lineTo(lerp(A.x,B.x,pp),lerp(A.y,B.y,pp));c.stroke();c.setLineDash([])}
+    for(const n of S.nodes){const p=clamp(sem-n.k,0,1);if(p<=0)continue;const pulse=1+.25*Math.sin(t*2+n.m*9),cur=Math.ceil(sem)-1===n.k;
+      const r=(2+n.m*2.2)*pulse*(cur?1.25:1);const gl=c.createRadialGradient(n.x,n.y,0,n.x,n.y,r*5);gl.addColorStop(0,`rgba(${cur?'234,179,84':'190,170,255'},${.5*p})`);gl.addColorStop(1,'rgba(150,130,255,0)');
+      c.fillStyle=gl;c.beginPath();c.arc(n.x,n.y,r*5,0,7);c.fill();c.fillStyle=`rgba(255,250,240,${p})`;c.beginPath();c.arc(n.x,n.y,r*.6,0,7);c.fill()}
+    c.textAlign='center';
+    S.cent.forEach(([cx,cy],k)=>{const p=clamp(sem-k,0,1),cur=Math.ceil(sem)-1===k;if(p<=0||(S.narrow&&!cur))return;
+      c.font=`500 ${Math.max(9,Math.min(11,w*.0095))}px "JetBrains Mono", monospace`;c.fillStyle=cur?`rgba(234,179,84,${p})`:`rgba(200,200,235,${.65*p})`;
+      const rad=Math.min(w*.05,h*.08),ly=(k%2===0&&!S.narrow)?cy-rad-8:cy+rad+14;c.fillText(`S${k+1} · ${SEMS[k].t}`,cx,ly)});
+    c.textAlign='left';
+    // saffron flowers swaying in the night wind
+    for(const[x,y,r]of S.flowers){const s=(y-hz)/(h-hz),sz=2+s*s*11,sw=Math.sin(t*1.3+x*.02+r*3)*sz*.25;
+      c.strokeStyle='rgba(60,110,70,.8)';c.lineWidth=Math.max(.6,sz*.12);c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+sw*.3,y-sz*.6,x+sw,y-sz*1.2);c.stroke();
+      const fx=x+sw,fy=y-sz*1.3;c.fillStyle=r<.5?'#8f6fd6':r<.85?'#a084e4':'#7a5cc4';
+      for(const a of[-.45,0,.45]){c.beginPath();c.ellipse(fx+Math.sin(a)*sz*.32,fy,sz*.24,sz*.55,a,0,7);c.fill()}
+      if(sz>5){c.strokeStyle='#e0402e';c.lineWidth=Math.max(.8,sz*.07);c.beginPath();for(const a of[-.35,0,.35]){c.moveTo(fx,fy+sz*.1);c.lineTo(fx+Math.sin(a)*sz*.45,fy-sz*.55)}c.stroke()}}
+  }
+});
+const chips=document.getElementById('sem-chips'),semPlay=document.getElementById('sem-play');
+SEMS.forEach((s,k)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.id='sem-chip-'+(k+1);b.textContent=`S${k+1} · ${s.y}`;b.setAttribute('aria-pressed','false');
+  b.addEventListener('click',()=>{iust.playing=false;semPlay.textContent='▶ Replay the degree';semPlay.setAttribute('aria-pressed','false');iust.sem=k+1;semSync();iust.draw(0)});chips.appendChild(b)});
+function semSync(){const k=clamp(Math.ceil(iust.sem)-1,0,7);document.getElementById('sem-n').textContent=`Sem ${k+1}`;
+  document.getElementById('sem-y').textContent=`${SEMS[k].y} · ${['First','First','Second','Second','Third','Third','Final','Final'][k]} year`;
+  document.getElementById('sem-note').innerHTML=SEMS[k].n;chips.querySelectorAll('.chip').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)))}
+semPlay.addEventListener('click',()=>{iust.playing=!iust.playing;if(iust.playing&&iust.sem>=8)iust.sem=0.01;semPlay.textContent=iust.playing?'❚❚ Pause':'▶ Replay the degree';semPlay.setAttribute('aria-pressed',String(iust.playing));semSync()});
+iust.tick=dt=>{if(!iust.playing)return;iust.sem=Math.min(8,iust.sem+dt/2.2);semSync();if(iust.sem>=8){iust.playing=false;semPlay.textContent='↺ Replay the degree';semPlay.setAttribute('aria-pressed','false')}};
+semSync();
+
+/* ============ PLATE IV · relief map, Srinagar → Awantipora ============ */
+const map=scene('c-map',{
+  setup(){const S=this,{w,h}=S,s=(SEED+303)%99991,narrow=w<600;
+    S.A=narrow?[w*.3,h*.24]:[w*.26,h*.3];S.B=narrow?[w*.68,h*.72]:[w*.7,h*.7];const[A,B]=[S.A,S.B];
+    const ax=B[0]-A[0],ay=B[1]-A[1],al=Math.hypot(ax,ay),ux=ax/al,uy=ay/al;
+    // heightfield: valley trough along the Srinagar–Awantipora axis, ranges either side
+    const cell=6,gw=Math.ceil(w/cell)+1,gh=Math.ceil(h/cell)+1,H=new Float32Array(gw*gh);
+    for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const x=i*cell,y=j*cell,dx=x-A[0],dy=y-A[1],across=(dx*-uy+dy*ux)/Math.max(w,h);
+      const warp=(fbm2(x*.004,y*.004,s,3)-.5)*.12;const v=Math.abs(across+warp);
+      const ne=across<0?1.15:1;H[j*gw+i]=clamp((Math.pow(v*3.2,1.4)*ne*.85+fbm2(x*.012,y*.012,s+5,5)*.35-.08)*.68,0,1.2)}
+    const[o,c]=offscreen(S);S.bg=o;
+    // shaded relief via a low-res image, scaled up smoothly
+    const im=document.createElement('canvas');im.width=gw;im.height=gh;const ic=im.getContext('2d'),id=ic.createImageData(gw,gh);
+    const ramp=[[0,'#20384a'],[.12,'#2c4a4f'],[.3,'#3d5a52'],[.5,'#5d6a5c'],[.7,'#7c7a72'],[.9,'#c8ccd2'],[1.1,'#f2f4f6']];
+    const rampCol=v=>{for(let k=1;k<ramp.length;k++)if(v<=ramp[k][0]){const t=(v-ramp[k-1][0])/(ramp[k][0]-ramp[k-1][0]);const a=hex(ramp[k-1][1]),b=hex(ramp[k][1]);return a.map((q,n)=>lerp(q,b[n],t))}return hex(ramp[ramp.length-1][1])};
+    for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const v=H[j*gw+i],gx=(H[j*gw+Math.min(gw-1,i+1)]-H[j*gw+Math.max(0,i-1)]),gy=(H[Math.min(gh-1,j+1)*gw+i]-H[Math.max(0,j-1)*gw+i]);
+      const shade=clamp(1-(gx*-1+gy*-1)*5.5,.45,1.5);const col=rampCol(v),p=(j*gw+i)*4;id.data[p]=col[0]*shade;id.data[p+1]=col[1]*shade;id.data[p+2]=col[2]*shade;id.data[p+3]=255}
+    ic.putImageData(id,0,0);c.imageSmoothingEnabled=true;c.drawImage(im,0,0,gw*cell,gh*cell);
+    c.fillStyle='rgba(13,24,36,.25)';c.fillRect(0,0,w,h);
+    // contour lines by marching squares
+    const levels=[.15,.25,.35,.45,.55,.65,.75,.85,.95];
+    for(const L of levels){c.strokeStyle=L>=.85?'rgba(255,255,255,.35)':'rgba(230,236,220,.16)';c.lineWidth=L*100%20<1?1.1:.7;c.beginPath();
+      for(let j=0;j<gh-1;j++)for(let i=0;i<gw-1;i++){const a=H[j*gw+i],b=H[j*gw+i+1],d=H[(j+1)*gw+i],e=H[(j+1)*gw+i+1];
+        const idx=(a>L?8:0)|(b>L?4:0)|(e>L?2:0)|(d>L?1:0);if(idx===0||idx===15)continue;const x=i*cell,y=j*cell;
+        const T=[x+cell*(L-a)/(b-a),y],Rr=[x+cell,y+cell*(L-b)/(e-b)],Bt=[x+cell*(L-d)/(e-d),y+cell],Lf=[x,y+cell*(L-a)/(d-a)];
+        const segs={1:[Lf,Bt],2:[Bt,Rr],3:[Lf,Rr],4:[T,Rr],5:[Lf,T,Bt,Rr],6:[T,Bt],7:[Lf,T],8:[Lf,T],9:[T,Bt],10:[T,Rr,Lf,Bt],11:[T,Rr],12:[Lf,Rr],13:[Bt,Rr],14:[Lf,Bt]}[idx];
+        for(let k=0;k<segs.length;k+=2){c.moveTo(segs[k][0],segs[k][1]);c.lineTo(segs[k+1][0],segs[k+1][1])}}
+      c.stroke()}
+    // Jhelum: enters from the south-east, past Awantipora, through Srinagar, out north-west
+    S.river=[];const ext=.35;for(let k=-ext;k<=1+ext;k+=.01){const bx=A[0]+ax*k,by=A[1]+ay*k,wig=Math.sin(k*13+s)*al*.025+(fbm1(k*6,s+1,3)-.5)*al*.06;S.river.push([bx-uy*wig,by+ux*wig,k])}
+    c.strokeStyle='#6fa8c8';c.lineWidth=3;c.lineJoin='round';c.beginPath();S.river.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();
+    c.strokeStyle='rgba(180,220,240,.5)';c.lineWidth=1;c.stroke();
+    // Dal Lake, just north-east of the city
+    const dl=[A[0]-uy*-al*.13+ux*al*.02,A[1]+ux*-al*.13+uy*al*.02];c.fillStyle='#5f9cc0';c.beginPath();
+    for(let a=0;a<6.3;a+=.2){const r=al*(.06+fbm1(a*1.3,s+7,2)*.04);c.lineTo(dl[0]+Math.cos(a)*r,dl[1]+Math.sin(a)*r*.75)}c.closePath();c.fill();S.dal=dl;
+    // NH44 road, dashed, roughly parallel to the river
+    c.strokeStyle='rgba(234,179,84,.7)';c.lineWidth=1.4;c.setLineDash([6,5]);c.beginPath();
+    for(let k=0;k<=1;k+=.02){const off=al*.03+Math.sin(k*9+s)*al*.012;const x=A[0]+ax*k+uy*off,y=A[1]+ay*k-ux*off;k?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();c.setLineDash([]);
+    // travel path along the river between the two places
+    S.path=S.river.filter(p=>p[2]>=0&&p[2]<=1);
+    S.lab={ux,uy,al};
+  },
+  frame(t){const S=this,{ctx:c,w,h,A,B}=S,{ux,uy,al}=S.lab,narrow=w<600;c.drawImage(S.bg,0,0,w,h);
+    const cyc=24,T=REDUCED&&!S.playing?cyc-.01:(t%cyc),yr=Math.min(2023,2004+T/20*19);const year=Math.floor(yr);
+    // position: Srinagar until 2019, glide down the Jhelum, Awantipora to 2023
+    let pos,prog=0;if(yr<2019)pos=A;else{prog=clamp((yr-2019)/.9,0,1);const k=sm(prog),i=Math.min(S.path.length-1,Math.floor(k*(S.path.length-1)));pos=S.path[i]}
+    // trail
+    if(yr>=2019){c.strokeStyle='#eab354';c.lineWidth=3;c.beginPath();const n=Math.floor(sm(prog)*(S.path.length-1));for(let i=0;i<=n;i++){const p=S.path[i];i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])}c.stroke()}
+    // year rings at Srinagar: one per school year
+    const ringsA=clamp(Math.min(yr,2019)-2004,0,15);for(let i=0;i<Math.floor(ringsA);i++){c.strokeStyle=`rgba(228,96,47,${.15+.5*(i/15)})`;c.lineWidth=1;c.beginPath();c.arc(A[0],A[1],8+i*2.2,0,7);c.stroke()}
+    const ringsB=clamp(yr-2019,0,4);for(let i=0;i<Math.floor(ringsB);i++){c.strokeStyle=`rgba(154,123,224,${.35+.15*i})`;c.lineWidth=1.4;c.beginPath();c.arc(B[0],B[1],9+i*4,0,7);c.stroke()}
+    for(const[P,col]of[[A,'#e4602f'],[B,'#9a7be0']]){c.fillStyle=col;c.beginPath();c.arc(P[0],P[1],6,0,7);c.fill();c.strokeStyle='#edf1f2';c.lineWidth=2;c.stroke()}
+    // traveller
+    const pr=7+Math.sin(t*4)*2;c.fillStyle='rgba(234,179,84,.25)';c.beginPath();c.arc(pos[0],pos[1],pr*2.4,0,7);c.fill();c.fillStyle='#eab354';c.beginPath();c.arc(pos[0],pos[1],5,0,7);c.fill();
+    // labels
+    const fs=Math.max(10,Math.min(13,w*.012));const lbl=(txt,x,y,col,size,align='left',font='"JetBrains Mono", monospace')=>{c.font=`500 ${size}px ${font}`;c.textAlign=align;c.lineWidth=3;c.strokeStyle='rgba(13,24,36,.75)';c.strokeText(txt,x,y);c.fillStyle=col;c.fillText(txt,x,y)};
+    lbl('Srinagar',A[0]-14,A[1]-14,'#edf1f2',fs*1.7,'right','"Young Serif", Georgia, serif');lbl('DPS Srinagar · 2004–2019',A[0]-14,A[1]+6,'#ffc2a8',fs,'right');
+    lbl('Awantipora',B[0]+16,B[1]-8,'#edf1f2',fs*1.7,'left','"Young Serif", Georgia, serif');lbl('IUST · B.Tech CSE · 2019–23',B[0]+16,B[1]+12,'#d6caff',fs,'left');
+    lbl('Dal Lake',S.dal[0]+al*.09,S.dal[1]-al*.02,'#bfe0f0',fs,'left');
+    const mid=S.path[Math.floor(S.path.length*.55)];lbl('JHELUM',mid[0]-uy*-18,mid[1]+ux*-18+4,'#9fd0e8',fs*.9,'center');
+    c.save();c.translate(w*(narrow?.78:.7),h*(narrow?.2:.2));c.rotate(Math.atan2(uy,ux));lbl('Z A B A R W A N   R A N G E',0,0,'rgba(237,241,242,.6)',fs*.9,'center');c.restore();
+    c.save();c.translate(w*(narrow?.22:.28),h*(narrow?.75:.8));c.rotate(Math.atan2(uy,ux));lbl('P I R   P A N J A L',0,0,'rgba(237,241,242,.6)',fs*.9,'center');c.restore();
+    // scale bar: the two places are ~30 km apart
+    const km10=al/30*10,sx=w-km10-(narrow?16:28),sy=h-(narrow?22:30);c.fillStyle='#edf1f2';c.fillRect(sx,sy,km10/2,4);c.fillStyle='rgba(237,241,242,.35)';c.fillRect(sx+km10/2,sy,km10/2,4);
+    lbl('0',sx,sy-6,'#edf1f2',fs*.85,'center');lbl('10 km',sx+km10,sy-6,'#edf1f2',fs*.85,'center');
+    // north arrow
+    const nx=narrow?26:36,ny=narrow?54:62;c.fillStyle='#edf1f2';c.beginPath();c.moveTo(nx,ny-16);c.lineTo(nx+6,ny);c.lineTo(nx,ny-4);c.lineTo(nx-6,ny);c.closePath();c.fill();lbl('N',nx,ny+14,'#edf1f2',fs,'center');
+    c.textAlign='left';
+    // year counter on the plate
+    lbl(String(year),w-(narrow?16:28),narrow?54:62,'#eab354',fs*2.6,'right','"JetBrains Mono", monospace');
+    const tag=document.getElementById('map-tag');const tt=`Plate IV · ${year} · ${yr<2019?'Srinagar':yr<2019.9?'on the road':'Awantipora'}`;if(tag.textContent!==tt)tag.textContent=tt;
+  }
+});
+
+/* ============ engine: resize, visibility, one rAF loop ============ */
+function resizeAll(){scenes.forEach(S=>S.resize())}
+let rT;new ResizeObserver(()=>{clearTimeout(rT);rT=setTimeout(resizeAll,120)}).observe(document.body);
+const io=new IntersectionObserver(es=>es.forEach(e=>{const S=scenes.find(s=>s.cv===e.target);if(S)S.visible=e.isIntersecting}),{rootMargin:'80px'});
+scenes.forEach(S=>io.observe(S.cv));
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+  for(const S of scenes){if(!S.visible)continue;S.tick&&S.tick(dt);if(REDUCED&&!S.playing)continue;if(!REDUCED)S.t+=dt;S.draw(dt)}
+  requestAnimationFrame(loop)}
+// start the hero mid-drift and the map at the end of the journey, so the first still frame tells the story
+scenes[0].t=40;map.t=REDUCED?0:23.5;
+resizeAll();requestAnimationFrame(loop);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(resizeAll);
+document.getElementById('reseed').addEventListener('click',()=>{SEED=(Math.random()*1e9)|0;resizeAll()});
+</script>
