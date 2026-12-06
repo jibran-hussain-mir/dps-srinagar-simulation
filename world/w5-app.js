@@ -33,7 +33,7 @@ function applySeason(s){ENV.season=s;for(const f of SEASONAL)f(s);for(const m of
 document.querySelectorAll('[data-season]').forEach(b=>b.addEventListener('click',()=>{ENV.seasonPicked=true;applySeason(b.dataset.season);toast({spring:'Spring: almond blossom, fresh chinar leaves.',summer:'Summer: deep green chinars, long evenings.',autumn:'Autumn: the chinars turn red and gold.',winter:'Winter: snow on the tin roofs. Pherans out.'}[b.dataset.season])}));
 
 /* time of day control */
-const tod=document.getElementById('tod')||document.createElement('input'),todv=document.getElementById('tod-v')||document.createElement('span');   /* the time slider left the dock (user, Dec 2026) */let bakeT=0;
+const tod=document.getElementById('tod')||document.createElement('input'),todv=document.getElementById('tod-v')||document.createElement('span');   /* fallbacks keep the script safe if the slider is ever left out of the dock */let bakeT=0;
 const fmt=h=>{const H=Math.floor(h),M=Math.round((h-H)*60);return`${String(H+(M===60?1:0)).padStart(2,'0')}:${String(M%60).padStart(2,'0')}`};
 tod.addEventListener('input',()=>{setTime(+tod.value,false);todv.textContent=fmt(+tod.value);clearTimeout(bakeT);bakeT=setTimeout(bakeEnv,180)});
 

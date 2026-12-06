@@ -859,6 +859,26 @@ MAPS.dps={id:'dps',season:'summer',views:[{name:'From junior pool',p:[107.2,6.5,
       const r=polyBuilding(Object.assign({name:'Main Block',pitch:north?.3:.04,over:.35,poly:pc,simplify:false,floors:4,style:'dpsmain',roof:north?DPS_TILE:DPS_PAL.pink,tile:north,mapc:north?DPS_TILE:DPS_PAL.pink,towers:[],inset:3},
         north?{}:{solarPatch:p=>{const c=clipHP(p,q=>-10-MFz(q));if(c.length<3||polyArea(c)<6)return[];const s=offsetRing(c,-.35);return ringOK(c,s)?[s]:[]}}));if(i===0)MBE=r})}
   const MB=polyBuilding({name:'South Block',poly:[[-15.1,21.3],[-8.99,5.39],[4.81,10.69],[8.3,1.6],[21.66,6.80],[14.87,24.57],[38.21,33.49],[36.57,37.79],[51.38,43.55],[55.85,43.91],[55.85,54.95],[24.86,43.10],[24.6,43.8],[-3.8,32.9],[-1.4,26.6],[-15.1,21.3]],floors:5,roof:DPS_PAL.pink,style:'dpsmain',pitch:.5,over:.5,inset:5.5,tol:1.2,solarSlopes:[{at:[10.4,38.4],f0:.06,f1:.94,v0:.1,v1:.9}]});   // satellite: a solar array along the south slope of the middle range
+  // ---------- the recessed link block filling the gap between the Main Block's south-east corner and the South Block's north-west corner (user photo actual-gap.png):
+  //   red brick with grey floor bands, 4 floors like the Main Block, set 2.5 m back from the courtyard faces, narrow windows, a ground-floor doorway
+  //   under a small flat canopy on one grey pillar, the footpath brought up to it. Local frame: u along the South Block's north face, v back (away from the courtyard).
+  {const O=[-13.02,3.86],du=[.934,.358],dv=[-.358,.934],LQ=(u,v)=>[O[0]+du[0]*u+dv[0]*v,O[1]+du[1]*u+dv[1]*v];
+   const U0=.4,U1=4.6,SB=2.5,DEP=3.5,FH=3.5,NF=4,H=FH*NF,W=U1-U0,cu=(U0+U1)/2,base=MAP.height(...LQ(cu,SB));
+   const g=new T3.Group();g.position.set(O[0],base,O[1]);g.rotation.y=Math.atan2(-du[1],du[0]);WORLD.add(g);
+   const GREY=dpsGrey(),bx=(w,h,d,mat,x,y,z)=>{const m=new T3.Mesh(new T3.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);g.add(m);return m};
+   const pl=(w,h,mat,x,y,z,ry)=>{const m=new T3.Mesh(new T3.PlaneGeometry(w,h),mat);m.position.set(x,y,z);m.rotation.y=ry;g.add(m);return m};
+   bx(W,H,DEP,dpsBrickMat(W,H),cu,H/2,SB+DEP/2);   /* brick body */
+   bx(W+.3,.35,DEP+.3,GREY,cu,H+.17,SB+DEP/2);   /* flat roof coping */
+   for(const z of[SB,SB+DEP])for(let f=1;f<NF;f++)bx(W,.3,.24,GREY,cu,f*FH,z);   /* grey floor bands, front and back */
+   for(const u of[U0+.25,U1-.25])bx(.42,H,.3,GREY,u,H/2,SB-.05);   /* grey corner pilasters */
+   for(const[z,ry]of[[SB-.02,Math.PI],[SB+DEP+.02,0]])for(let f=0;f<NF;f++)for(const k of[-1,1]){if(f===0&&z<SB+1&&k<0)continue;
+     const x=f===0&&z<SB+1?cu+1.15:cu+k*.85,y=f*FH+1.05+.9;pl(.62,1.8,dpsWinMat(1,1,31+f*2+(k>0)),x,y,z,ry);bx(.74,.07,.18,GREY,x,y-.94,z+(ry?-.08:.08))}   /* narrow windows */
+   {const dx=cu-.35;pl(1.5,2.45,new T3.MeshStandardMaterial({color:'#3b2a20',roughness:.8}),dx,1.23,SB-.03,Math.PI);pl(1.2,2.2,new T3.MeshStandardMaterial({color:'#20262b',roughness:.3,metalness:.3}),dx,1.12,SB-.05,Math.PI);
+    bx(2.6,.16,1.9,GREY,dx,2.95,SB-.95);bx(.26,2.9,.26,GREY,dx+1.05,1.45,SB-1.7)}   /* entrance doorway, small flat canopy, one pillar */
+   g.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});
+   const fp=[LQ(U0,SB),LQ(U1,SB),LQ(U1,SB+DEP),LQ(U0,SB+DEP)];COLL.push({poly:fp,h:base+H});FEAT.push({t:'poly',pts:fp,c:'#c3c7ca',k:'bld',name:'Link block'});
+   {const fx=cu-.35;polyFlat([LQ(fx-1.1,-3),LQ(fx+1.1,-3),LQ(fx+1.1,SB-.02),LQ(fx-1.1,SB-.02)],new T3.MeshStandardMaterial({color:'#d6d3cc',roughness:.9}),.05)}   /* footpath up to the doorway */
+   COLL.push({cx:LQ(cu+.7,SB-1.7)[0],cz:LQ(cu+.7,SB-1.7)[1],r:.2})}
   // ---------- Main Block entrance (Apr 2021 visitor photo): the building you face after the gated footpath. A central block stands forward of the
   //   entrance face, the teal DELHI PUBLIC SCHOOL SRINAGAR band over the glazed wooden doors, a landing and wide grey steps; a weeping tree and
   //   rounded clipped bushes on a raised bed to the left, a tall clipped column topiary and a bush against the forward wing on the right, maroon railing.
@@ -1052,13 +1072,13 @@ MAPS.dps={id:'dps',season:'summer',views:[{name:'From junior pool',p:[107.2,6.5,
    {const RW=10.6;const as=new T3.Mesh(new T3.PlaneGeometry(LEN,RW),new T3.MeshStandardMaterial({map:TEX.asphalt,color:'#b3b2ac',roughness:.92,polygonOffset:true,polygonOffsetFactor:-3}));as.rotation.x=-Math.PI/2;as.position.set(LEN/2,.09,1.3+RW/2);g.add(as);
      FEAT.push({t:'poly',pts:[LG(0,1.3),LG(LEN,1.3),LG(LEN,1.3+RW),LG(0,1.3+RW)],c:'#8a8d90'})}
    // teal covered footbridge across the drive at first-floor level, about 41% of the way along from the south end, with a zebra crossing under it
-   {const xb=.41*LEN,BW=2.6,L0=1.3,L1=11.6,y=.45+FH;
-     bx(BW,.35,L1+GD,Mm('#c9b8a0',.85),xb,y-.18,(L1-GD)/2);   // deck (the orange-sheet soffit shows from below)
-     {const so=new T3.Mesh(new T3.PlaneGeometry(BW-.1,L1+GD),tinMat('#c4733a'));so.rotation.x=Math.PI/2;so.position.set(xb,y-.37,(L1-GD)/2);g.add(so)}
-     for(const s of[-1,1]){bx(.1,.3,L1+GD,TEAL,xb+s*BW/2,y-.35,(L1-GD)/2);const geo=new T3.PlaneGeometry(L1+GD,1.05);const uv=geo.attributes.uv;for(let i=0;i<uv.count;i++)uv.setX(i,uv.getX(i)*(L1+GD)/1.6);
+   {const xb=.41*LEN,BW=2.6,L0=1.3,L1=11.6,LB=L1+3.8,y=.45+FH;   /* user: the deck, rails and roof run on 3.8 m to meet the North Block's wall across the drive; the posts stay at L1 */
+     bx(BW,.35,LB+GD,Mm('#c9b8a0',.85),xb,y-.18,(LB-GD)/2);   // deck (the orange-sheet soffit shows from below)
+     {const so=new T3.Mesh(new T3.PlaneGeometry(BW-.1,LB+GD),tinMat('#c4733a'));so.rotation.x=Math.PI/2;so.position.set(xb,y-.37,(LB-GD)/2);g.add(so)}
+     for(const s of[-1,1]){bx(.1,.3,LB+GD,TEAL,xb+s*BW/2,y-.35,(LB-GD)/2);const geo=new T3.PlaneGeometry(LB+GD,1.05);const uv=geo.attributes.uv;for(let i=0;i<uv.count;i++)uv.setX(i,uv.getX(i)*(LB+GD)/1.6);
        const m=new T3.Mesh(geo,new T3.MeshStandardMaterial({color:'#2b8a7c',map:canvasTex(256,64,(c,w,h)=>{c.clearRect(0,0,w,h);c.fillStyle='#fff';c.fillRect(0,0,w,6);c.fillRect(0,h-5,w,5);for(let x=3;x<w;x+=16)c.fillRect(x,0,4,h)}),alphaTest:.5,side:T3.DoubleSide,roughness:.45}));
-       m.position.set(xb+s*BW/2,y+.52,(L1-GD)/2);m.rotation.y=Math.PI/2;g.add(m);for(let z=-GD;z<=L1+.01;z+=2.4)bx(.09,2.6,.09,TEAL,xb+s*BW/2,y+1.3,z)}
-     {const rm=tinMat('#b9bec1');for(const s of[-1,1]){const r=new T3.Mesh(new T3.BoxGeometry(BW/2+.35,.05,L1+GD+.6),rm);r.position.set(xb+s*(BW/4+.1),y+2.75,(L1-GD)/2);r.rotation.z=-s*.28;g.add(r)}}
+       m.position.set(xb+s*BW/2,y+.52,(LB-GD)/2);m.rotation.y=Math.PI/2;g.add(m);for(let z=-GD;z<=LB+.01;z+=2.4)bx(.09,2.6,.09,TEAL,xb+s*BW/2,y+1.3,z)}
+     {const rm=tinMat('#b9bec1');for(const s of[-1,1]){const r=new T3.Mesh(new T3.BoxGeometry(BW/2+.35,.05,LB+GD+.6),rm);r.position.set(xb+s*(BW/4+.1),y+2.75,(LB-GD)/2);r.rotation.z=-s*.28;g.add(r)}}
      for(const z of[L0+.4,L1-.4])for(const s of[-1,1]){const c=bx(.45,y,.45,TEAL,xb+s*(BW/2-.2),y/2,z);const p=LG(xb+s*(BW/2-.2),z);COLL.push({cx:p[0],cz:p[1],r:.32})}
      const zy=Mm('#eeeeea',.8,{polygonOffset:true,polygonOffsetFactor:-6});for(let k=0;k<6;k++){const s=new T3.Mesh(new T3.PlaneGeometry(.5,9.6),zy);s.rotation.x=-Math.PI/2;s.position.set(xb-2.6+k*1.0,.105,L0+5.3);g.add(s)}
      // the side entrance into the Main Block between the bridge and the end of the front veranda (road photo stais-to-3rd): a low terracotta plinth along
